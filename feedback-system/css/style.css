@@ -1,0 +1,310 @@
+/* ============================================
+   Anonymous Feedback System - Main Stylesheet
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary:    #2563eb;
+    --primary-dk: #1d4ed8;
+    --accent:     #7c3aed;
+    --success:    #16a34a;
+    --danger:     #dc2626;
+    --warning:    #d97706;
+    --bg:         #f1f5f9;
+    --card:       #ffffff;
+    --text:       #1e293b;
+    --muted:      #64748b;
+    --border:     #e2e8f0;
+    --shadow:     0 4px 24px rgba(0,0,0,0.08);
+    --radius:     12px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* ---- NAVBAR ---- */
+.navbar {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.navbar .brand .icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+}
+
+.navbar nav a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+.navbar nav a:hover { color: #fff; }
+
+/* ---- HERO SECTION ---- */
+.hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 4rem 2rem;
+}
+.hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem; }
+.hero p  { font-size: 1.1rem; opacity: 0.88; max-width: 560px; margin: 0 auto 2rem; }
+
+.badge-anon {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---- CARDS ---- */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 8px;
+}
+
+/* ---- FORM ELEMENTS ---- */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--text);
+}
+.form-group label .req { color: var(--danger); }
+
+.form-control {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 110px; }
+
+/* ---- STAR RATING ---- */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+.star-rating input { display: none; }
+.star-rating label {
+    font-size: 2.2rem;
+    cursor: pointer;
+    color: #d1d5db;
+    transition: color 0.15s;
+    line-height: 1;
+}
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #f59e0b;
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.7rem 1.6rem;
+    border: none; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dk); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37,99,235,0.35); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger  { background: var(--danger);  color: #fff; }
+.btn-outline {
+    background: transparent; color: var(--primary);
+    border: 2px solid var(--primary);
+}
+.btn-outline:hover { background: var(--primary); color: #fff; }
+.btn-sm { padding: 0.4rem 0.9rem; font-size: 0.82rem; }
+.btn-block { width: 100%; justify-content: center; }
+
+/* ---- ALERTS ---- */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.95rem;
+}
+.alert-success { background: #dcfce7; color: #166534; border-left: 4px solid var(--success); }
+.alert-danger   { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger);  }
+.alert-info     { background: #dbeafe; color: #1e40af; border-left: 4px solid var(--primary); }
+
+/* ---- FEATURES GRID ---- */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+    max-width: 900px;
+    margin: 0 auto 2.5rem;
+    padding: 0 1rem;
+}
+.feature-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--primary);
+}
+.feature-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.feature-card h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+.feature-card p  { font-size: 0.85rem; color: var(--muted); }
+
+/* ---- LAYOUT ---- */
+.container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+.container-wide { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ---- FOOTER ---- */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+/* ---- ADMIN TABLE ---- */
+.table-wrap { overflow-x: auto; }
+table.data-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9rem;
+}
+.data-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+.data-table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+.data-table tr:hover td { background: #f8fafc; }
+.data-table tr:last-child td { border-bottom: none; }
+
+/* ---- BADGES ---- */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-faculty   { background: #dbeafe; color: #1e40af; }
+.badge-course    { background: #dcfce7; color: #166534; }
+.badge-infra     { background: #fef9c3; color: #854d0e; }
+.badge-other     { background: #f3e8ff; color: #6b21a8; }
+
+/* ---- STARS DISPLAY ---- */
+.stars-display { color: #f59e0b; font-size: 1rem; letter-spacing: 1px; }
+
+/* ---- STAT CARDS ---- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+}
+.stat-card .val { font-size: 2rem; font-weight: 800; color: var(--primary); }
+.stat-card .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+/* ---- FILTER BAR ---- */
+.filter-bar {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    align-items: center; margin-bottom: 1.25rem;
+}
+.filter-bar select, .filter-bar input {
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    background: #fff;
+}
+.filter-bar select:focus, .filter-bar input:focus {
+    outline: none; border-color: var(--primary);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 640px) {
+    .hero h1 { font-size: 1.7rem; }
+    .navbar .brand span { display: none; }
+    .navbar nav a { margin-left: 0.8rem; font-size: 0.85rem; }
+    .container { padding: 1rem; }
+}
